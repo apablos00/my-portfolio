@@ -28,6 +28,7 @@ const experiences = [
     flag: "🇪🇸",
     highlight:
       "I designed and delivered cloud data pipelines and BI dashboards for banking and insurance clients, leading small-team delivery and client relationships. One dashboard sharply cut a client's manual reporting time.",
+    link: { label: "The HR hiring dashboard I built there", href: "#project-hr-dashboard" },
   },
   {
     title: "Computer Vision AI Researcher",
@@ -82,6 +83,15 @@ export default function Experience() {
               <h3 className="font-display font-bold text-xl mb-1">{e.title}</h3>
               <p className="text-sm font-semibold mb-3.5" style={{ color: "var(--accent)" }}>{e.org}</p>
               <p className="text-sm leading-relaxed max-w-xl m-0" style={{ color: "#3A4450" }}>{e.highlight}</p>
+              {e.link && (
+                <a
+                  href={e.link.href}
+                  className="inline-flex items-center gap-1 text-[13px] font-bold no-underline mt-3 transition-colors duration-200 hover:opacity-75"
+                  style={{ color: "var(--accent)" }}
+                >
+                  {e.link.label} ↗
+                </a>
+              )}
             </motion.div>
           ))}
         </div>

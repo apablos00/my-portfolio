@@ -85,6 +85,18 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.19 }}
+            className="pl-4 max-w-md mb-9"
+            style={{ borderLeft: "2px solid var(--accent-light)" }}
+          >
+            <p className="text-sm sm:text-[15px] leading-relaxed" style={{ color: "rgba(244,246,248,0.75)" }}>
+              <strong style={{ color: "#F4F6F8" }}>Versatile</strong>{" "}
+              is the word people use most about me. One day I&apos;m helping the team fix a merge conflict in GitHub. The next day, I&apos;m working on the Business Model Canvas for a new product.
+            </p>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.24 }}
           >
             <a

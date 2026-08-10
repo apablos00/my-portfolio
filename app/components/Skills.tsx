@@ -4,39 +4,80 @@ import { motion } from "framer-motion";
 
 const businessRows = [
   { title: "Entrepreneurship & Innovation Advisor", org: "Insj UiO, iHub & StartupLab Oslo", period: "Now", highlighted: true },
-  { title: "MSc Entrepreneurship & Innovation Management", org: "University of Oslo", period: "2025 – now" },
+  {
+    title: "MSc Entrepreneurship & Innovation Management",
+    org: "University of Oslo",
+    period: "2025 – now",
+    links: [
+      { label: "EksamenBoost", href: "#project-eksamenboost" },
+      { label: "ClearTerms", href: "#project-clearterms" },
+    ],
+  },
   { title: "Go-To-Market Lead, Juridex", org: "Opened the Spanish market", period: "Feb – May 2026" },
 ];
 
 const techRows = [
-  { title: "Data Consultant, NFQ Advisory Solutions", org: "Banking & insurance data pipelines", period: "2024–25", highlighted: true },
+  {
+    title: "Data Consultant, NFQ Advisory Solutions",
+    org: "Banking & insurance data pipelines",
+    period: "2024–25",
+    highlighted: true,
+    links: [{ label: "The HR hiring dashboard", href: "#project-hr-dashboard" }],
+  },
   { title: "MSc Applied AI", org: "UC3M, thesis graded 10/10 with Honors", period: "2022 – 2023" },
   { title: "BSc Computer Engineering", org: "UC3M + NTNU", period: "2018 – 2022" },
 ];
 
 const traits = [
-  { title: "Self-development", desc: "I keep a critical but constructive view of myself, and treat every project as a chance to improve.", col: "own" },
+  { title: "Growth mindset", desc: "I keep a critical but constructive view of myself, and treat every project as a chance to improve.", col: "own" },
   { title: "Empathy", desc: "I listen actively and stay present in the conversation, to actually understand where the other person is coming from.", col: "team" },
-  { title: "Fast learning", desc: "My field moves fast, so I stay current and turn what I learn into practical value quickly.", col: "own" },
+  { title: "Versatility", desc: "I move easily between technical and business work, from fixing a bug to planning a go-to-market strategy, without boxing myself into one lane.", col: "own" },
   { title: "Communication", desc: "Speaking up didn't always come naturally to me. I've worked deliberately at communicating clearly, and it's paying off.", col: "team" },
 ];
 
-function Row({ title, org, period, highlighted, isLast }: { title: string; org: string; period: string; highlighted?: boolean; isLast?: boolean }) {
+function Row({
+  title,
+  org,
+  period,
+  highlighted,
+  isLast,
+  links,
+}: {
+  title: string;
+  org: string;
+  period: string;
+  highlighted?: boolean;
+  isLast?: boolean;
+  links?: { label: string; href: string }[];
+}) {
   return (
-    <div
-      className="flex justify-between items-baseline gap-3 py-3.5"
-      style={!isLast ? { borderBottom: "1px solid rgba(16,24,38,0.08)" } : undefined}
-    >
-      <div>
-        <div className={`text-sm mb-0.5 ${highlighted ? "font-bold" : "font-semibold"}`} style={{ color: "var(--ink)" }}>{title}</div>
-        <div className="text-xs" style={{ color: "#5B6572" }}>{org}</div>
+    <div className="py-3.5" style={!isLast ? { borderBottom: "1px solid rgba(16,24,38,0.08)" } : undefined}>
+      <div className="flex justify-between items-baseline gap-3">
+        <div>
+          <div className={`text-sm mb-0.5 ${highlighted ? "font-bold" : "font-semibold"}`} style={{ color: "var(--ink)" }}>{title}</div>
+          <div className="text-xs" style={{ color: "#5B6572" }}>{org}</div>
+        </div>
+        <div
+          className="text-[11px] font-bold whitespace-nowrap flex-shrink-0"
+          style={{ color: highlighted ? "var(--accent)" : "#5B6572" }}
+        >
+          {period}
+        </div>
       </div>
-      <div
-        className="text-[11px] font-bold whitespace-nowrap flex-shrink-0"
-        style={{ color: highlighted ? "var(--accent)" : "#5B6572" }}
-      >
-        {period}
-      </div>
+      {links && links.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 mt-2.5">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="text-[11px] font-bold px-2.5 py-1 rounded-full no-underline inline-flex items-center gap-1 transition-colors duration-200 hover:opacity-75"
+              style={{ background: "color-mix(in srgb, var(--accent) 10%, white)", color: "var(--accent)" }}
+            >
+              {l.label} ↗
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -74,25 +115,51 @@ export default function Skills() {
           <div className="grid grid-cols-1 sm:grid-cols-2">
             <button
               onClick={() => setActiveSkill("business")}
-              className="text-left border-none px-5 sm:px-6 py-4 font-display font-bold text-sm sm:text-[14.5px] cursor-pointer transition-colors duration-300"
-              style={{
-                background: activeSkill === "business" ? "var(--ink)" : "rgba(16,24,38,0.04)",
-                color: activeSkill === "business" ? "#F4F6F8" : "var(--ink)",
-              }}
+              className="text-left border-none px-5 sm:px-6 py-5 cursor-pointer transition-colors duration-300 flex items-center gap-4"
+              style={{ background: activeSkill === "business" ? "var(--ink)" : "rgba(16,24,38,0.04)" }}
             >
-              01 · Business &amp; Innovation
+              <span
+                className="font-display font-black text-[28px] sm:text-[32px] leading-none flex-shrink-0"
+                style={{ color: activeSkill === "business" ? "var(--accent-light)" : "rgba(16,24,38,0.22)" }}
+              >
+                01
+              </span>
+              <span
+                className="w-px self-stretch flex-shrink-0"
+                style={{ background: activeSkill === "business" ? "rgba(244,246,248,0.25)" : "rgba(16,24,38,0.14)" }}
+              />
+              <span
+                className="font-display font-bold text-sm sm:text-[14.5px]"
+                style={{ color: activeSkill === "business" ? "#F4F6F8" : "var(--ink)" }}
+              >
+                Business &amp; Innovation
+              </span>
             </button>
             <button
               onClick={() => setActiveSkill("tech")}
-              className="text-left px-5 sm:px-6 py-4 font-display font-bold text-sm sm:text-[14.5px] cursor-pointer transition-colors duration-300 sm:border-l"
+              className="text-left px-5 sm:px-6 py-5 cursor-pointer transition-colors duration-300 sm:border-l flex items-center gap-4"
               style={{
                 background: activeSkill === "tech" ? "var(--ink)" : "rgba(16,24,38,0.04)",
-                color: activeSkill === "tech" ? "#F4F6F8" : "var(--ink)",
                 borderColor: "rgba(16,24,38,0.1)",
                 borderTop: "1px solid rgba(16,24,38,0.1)",
               }}
             >
-              02 · AI &amp; Technology
+              <span
+                className="font-display font-black text-[28px] sm:text-[32px] leading-none flex-shrink-0"
+                style={{ color: activeSkill === "tech" ? "var(--accent-light)" : "rgba(16,24,38,0.22)" }}
+              >
+                02
+              </span>
+              <span
+                className="w-px self-stretch flex-shrink-0"
+                style={{ background: activeSkill === "tech" ? "rgba(244,246,248,0.25)" : "rgba(16,24,38,0.14)" }}
+              />
+              <span
+                className="font-display font-bold text-sm sm:text-[14.5px]"
+                style={{ color: activeSkill === "tech" ? "#F4F6F8" : "var(--ink)" }}
+              >
+                AI &amp; Technology
+              </span>
             </button>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2">

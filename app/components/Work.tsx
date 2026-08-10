@@ -1,13 +1,21 @@
 "use client";
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState, type ReactNode } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import DashboardViewer from "./DashboardViewer";
+
+const hrDashboard = {
+  image: "/projects/hr-dashboard-1.webp",
+  status: "BI tool",
+  headline: "The hiring dashboard I built for HR",
+  meta: "While working as a Data & IT Consultant at NFQ Advisory, HR came to me with a real problem: hiring data was scattered across spreadsheets, with no way to see who was being hired, for which team, or whether they were on track against targets. I sat down with their internal team and built this Power BI dashboard from the ground up to fix that.",
+};
 
 const featuredProjects = [
   {
     slug: "eksamenboost",
     image: "/projects/proj-eksamenboost.webp",
-    status: "Live platform",
+    status: "Live platform webapp",
     headline: "EksamenBoost",
     meta: "After an exciting journey in face-to-face and online teaching in platforms like GoStudent or Superprof, I thought it was the time to create my own tutoring platform. This is the result, eksamenboost, a platform that I started in March 2026 to support exam preparation for students at the Faculty of Mathematics and Natural Sciences at University of Oslo, targeting the most difficult courses according to examination statistics and students' testimonials. A dream come true... there's still a lot to come in the platform though.",
     link: "https://eksamenboost.no",
@@ -16,7 +24,7 @@ const featuredProjects = [
   {
     slug: "clearterms",
     image: "/projects/proj-clearterms.webp",
-    status: "PoC",
+    status: "PoC (proof of concept/MVP)",
     headline: "ClearTerms",
     meta: "The result of the work of my team during the second semester of my first year of my master at University of Oslo. We built an MVP of a platform focused on streamlining and helping SMBs (small and medium businesses) to find AI-implementation opportunities in their current workflows and processes, making the communication and adoption process frictionless.",
     link: "https://clearterms-b8n03o3tc-apablos00s-projects.vercel.app/",
@@ -27,6 +35,7 @@ const featuredProjects = [
 const quickProjects = [
   {
     name: "WhatsApp AI Chatbot",
+    icon: "chat",
     why: "I wanted to test how an AI assistant should behave inside a tool people already use daily, instead of asking them to learn a new app.",
     tagline: "Handles the full conversation, from routing to context, inside the chat.",
     tags: ["Python", "LLM API", "WhatsApp API"],
@@ -34,6 +43,7 @@ const quickProjects = [
   },
   {
     name: "Autius",
+    icon: "bell",
     why: "While getting my driving license, lesson slots opened at random and were gone within minutes. I needed to know the second one appeared.",
     tagline: "Monitors the booking page around the clock and pings Discord instantly.",
     tags: ["Python", "Scraping", "Discord API"],
@@ -41,6 +51,7 @@ const quickProjects = [
   },
   {
     name: "TipsterAuto",
+    icon: "trending",
     why: "I follow sports tipsters to benchmark their strategies, but their calls land at all hours. I kept missing the window to act.",
     tagline: "Reads Telegram tips, extracts the bet, and places it automatically.",
     tags: ["Python", "Telegram API", "Bookmaker API"],
@@ -48,11 +59,53 @@ const quickProjects = [
   },
 ];
 
+const quickProjectIcons: Record<string, ReactNode> = {
+  chat: (
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="rgba(244,246,248,0.85)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-4.83 7.58 8.5 8.5 0 0 1-8.34-.66L3 21l1.58-4.83a8.5 8.5 0 0 1 4.5-11.24 8.38 8.38 0 0 1 3.4-.68h.35a8.42 8.42 0 0 1 8.17 8.5v.25Z" />
+      <circle cx="8.5" cy="11.5" r="0.6" fill="rgba(244,246,248,0.85)" stroke="none" />
+      <circle cx="12" cy="11.5" r="0.6" fill="rgba(244,246,248,0.85)" stroke="none" />
+      <circle cx="15.5" cy="11.5" r="0.6" fill="rgba(244,246,248,0.85)" stroke="none" />
+    </svg>
+  ),
+  bell: (
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="rgba(244,246,248,0.85)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+    </svg>
+  ),
+  trending: (
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="rgba(244,246,248,0.85)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+      <polyline points="17 6 23 6 23 12" />
+    </svg>
+  ),
+};
+
 export default function Work() {
   const [activeSide, setActiveSide] = useState<"business" | "tech">("business");
+  const [dashboardOpen, setDashboardOpen] = useState(false);
   const isBusiness = activeSide === "business";
   const activeFill = "color-mix(in srgb, var(--accent) 20%, white)";
   const inactiveFill = "rgba(16,24,38,0.04)";
+
+  useEffect(() => {
+    if (!dashboardOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDashboardOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [dashboardOpen]);
+
+  useEffect(() => {
+    const checkHash = () => {
+      if (window.location.hash === "#project-hr-dashboard") setDashboardOpen(true);
+    };
+    checkHash();
+    window.addEventListener("hashchange", checkHash);
+    return () => window.removeEventListener("hashchange", checkHash);
+  }, []);
 
   return (
     <section id="work" className="px-6 md:px-12 py-24">
@@ -67,7 +120,7 @@ export default function Work() {
           <div className="eyebrow mb-3.5">Selected work</div>
           <h2 className="font-display font-bold text-3xl sm:text-[42px] leading-tight mb-3.5">Things I&apos;ve shipped.</h2>
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: "#5B6572" }}>
-            Here I show some of the projects I&apos;m most proud of. The business ones are more recent and connected to the Current Me, whereas the technical ones belong mostly to the era when I was a purely technical guy.
+            Here I show some of the projects I&apos;m most proud of, split into the two hats I wear. <strong style={{ color: "var(--ink)" }}>Product Builder</strong> work is more recent, business-facing, and connected to the Current Me. <strong style={{ color: "var(--ink)" }}>Software Engineer</strong> work is from the era when I was a purely technical guy.
           </p>
         </motion.div>
 
@@ -141,19 +194,46 @@ export default function Work() {
 
         <div
           className="overflow-hidden transition-[max-height,opacity] duration-500"
-          style={{ maxHeight: isBusiness ? "2000px" : "0px", opacity: isBusiness ? 1 : 0, marginBottom: isBusiness ? "64px" : "0px", transitionTimingFunction: "cubic-bezier(.16,1,.3,1)" }}
+          style={{ maxHeight: isBusiness ? "4200px" : "0px", opacity: isBusiness ? 1 : 0, marginBottom: isBusiness ? "64px" : "0px", transitionTimingFunction: "cubic-bezier(.16,1,.3,1)" }}
         >
           <div className="grid gap-6" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
+            <div
+              id="project-hr-dashboard"
+              className="rounded-2xl overflow-hidden bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(16,24,38,0.1)] flex flex-col h-full"
+              style={{ border: "1px solid rgba(16,24,38,0.12)", scrollMarginTop: 96 }}
+            >
+              <div className="relative w-full" style={{ height: 220 }}>
+                <Image src={hrDashboard.image} alt={hrDashboard.headline} fill className="object-cover object-top" sizes="(max-width: 768px) 100vw, 480px" />
+              </div>
+              <div className="p-6 flex flex-col flex-1">
+                <div
+                  className="inline-block text-[11px] font-bold uppercase px-3 py-1.5 rounded-full mb-3.5"
+                  style={{ letterSpacing: "0.06em", color: "var(--accent)", background: "color-mix(in srgb, var(--accent) 8%, white)" }}
+                >
+                  {hrDashboard.status}
+                </div>
+                <h3 className="font-display font-bold text-xl leading-snug mb-2.5">{hrDashboard.headline}</h3>
+                <p className="text-sm leading-relaxed mb-4 line-clamp-4" style={{ color: "#5B6572" }}>{hrDashboard.meta}</p>
+                <button
+                  onClick={() => setDashboardOpen(true)}
+                  className="font-bold text-sm no-underline inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-[var(--accent)] bg-none border-none p-0 cursor-pointer mt-auto self-start"
+                >
+                  Explore the dashboard ⤢
+                </button>
+              </div>
+            </div>
+
             {featuredProjects.map((p) => (
               <div
                 key={p.slug}
-                className="rounded-2xl overflow-hidden bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(16,24,38,0.1)]"
-                style={{ border: "1px solid rgba(16,24,38,0.12)" }}
+                id={`project-${p.slug}`}
+                className="rounded-2xl overflow-hidden bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(16,24,38,0.1)] flex flex-col h-full"
+                style={{ border: "1px solid rgba(16,24,38,0.12)", scrollMarginTop: 96 }}
               >
                 <div className="relative w-full" style={{ height: 220 }}>
                   <Image src={p.image} alt={p.headline} fill className="object-cover object-top" sizes="(max-width: 768px) 100vw, 480px" />
                 </div>
-                <div className="p-6">
+                <div className="p-6 flex flex-col flex-1">
                   <div
                     className="inline-block text-[11px] font-bold uppercase px-3 py-1.5 rounded-full mb-3.5"
                     style={{ letterSpacing: "0.06em", color: "var(--accent)", background: "color-mix(in srgb, var(--accent) 8%, white)" }}
@@ -161,12 +241,12 @@ export default function Work() {
                     {p.status}
                   </div>
                   <h3 className="font-display font-bold text-xl leading-snug mb-2.5">{p.headline}</h3>
-                  <p className="text-sm leading-relaxed mb-4" style={{ color: "#5B6572" }}>{p.meta}</p>
+                  <p className="text-sm leading-relaxed mb-4 line-clamp-4" style={{ color: "#5B6572" }}>{p.meta}</p>
                   <a
                     href={p.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bold text-sm no-underline inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-[var(--accent)]"
+                    className="font-bold text-sm no-underline inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-[var(--accent)] mt-auto self-start"
                   >
                     {p.linkLabel} ↗
                   </a>
@@ -180,41 +260,101 @@ export default function Work() {
           className="overflow-hidden transition-[max-height,opacity] duration-500"
           style={{ maxHeight: !isBusiness ? "2000px" : "0px", opacity: !isBusiness ? 1 : 0, transitionTimingFunction: "cubic-bezier(.16,1,.3,1)" }}
         >
-          <div className="grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+          <div className="grid gap-6" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
             {quickProjects.map((q) => (
               <div
                 key={q.name}
-                className="rounded-2xl p-6 bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(16,24,38,0.1)]"
+                className="rounded-2xl overflow-hidden bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(16,24,38,0.1)] flex flex-col h-full"
                 style={{ border: "1px solid rgba(16,24,38,0.12)" }}
               >
-                <div
-                  className="inline-block text-[11px] font-bold uppercase px-3 py-1.5 rounded-full mb-3.5"
-                  style={{ letterSpacing: "0.06em", color: "var(--accent)", background: "color-mix(in srgb, var(--accent) 8%, white)" }}
-                >
-                  Code repo
+                <div className="relative w-full flex items-center justify-center" style={{ height: 220, background: "var(--ink)" }}>
+                  {quickProjectIcons[q.icon]}
                 </div>
-                <h3 className="font-display font-bold text-lg leading-snug mb-2.5">{q.name}</h3>
-                <p className="text-sm leading-relaxed mb-4" style={{ color: "#3A4450" }}>{q.tagline}</p>
-                <div className="text-[11px] font-bold uppercase mb-2" style={{ letterSpacing: "0.06em", color: "#5B6572" }}>Why I built it</div>
-                <p className="text-xs leading-relaxed mb-4" style={{ color: "#5B6572" }}>{q.why}</p>
-                <div className="flex flex-wrap gap-1.5 mb-3.5">
-                  {q.tags.map((tag) => (
-                    <span key={tag} className="text-[11px] px-2.5 py-1 rounded-full" style={{ background: "rgba(16,24,38,0.06)", color: "#5B6572" }}>{tag}</span>
-                  ))}
+                <div className="p-6 flex flex-col flex-1">
+                  <div
+                    className="inline-block text-[11px] font-bold uppercase px-3 py-1.5 rounded-full mb-3.5"
+                    style={{ letterSpacing: "0.06em", color: "var(--accent)", background: "color-mix(in srgb, var(--accent) 8%, white)" }}
+                  >
+                    Code repo
+                  </div>
+                  <h3 className="font-display font-bold text-xl leading-snug mb-2.5">{q.name}</h3>
+                  <p className="text-sm leading-relaxed mb-4 line-clamp-4" style={{ color: "#5B6572" }}>{q.tagline} {q.why}</p>
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {q.tags.map((tag) => (
+                      <span key={tag} className="text-[11px] px-2.5 py-1 rounded-full" style={{ background: "rgba(16,24,38,0.06)", color: "#5B6572" }}>{tag}</span>
+                    ))}
+                  </div>
+                  <a
+                    href={q.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-bold text-sm no-underline inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-[var(--accent)] mt-auto self-start"
+                  >
+                    View code ↗
+                  </a>
                 </div>
-                <a
-                  href={q.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-bold text-[13px] no-underline transition-colors duration-200 hover:text-[var(--accent)]"
-                >
-                  View code ↗
-                </a>
               </div>
             ))}
           </div>
         </div>
       </div>
+
+      <AnimatePresence>
+        {dashboardOpen && (
+          <motion.div
+            key="dashboard-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-8 overflow-y-auto"
+            style={{ background: "rgba(8,12,20,0.72)" }}
+            onClick={() => setDashboardOpen(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.98 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="rounded-2xl overflow-hidden bg-white w-full my-8"
+              style={{ maxWidth: "880px" }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="p-6 pb-5 relative">
+                <button
+                  onClick={() => setDashboardOpen(false)}
+                  aria-label="Close"
+                  className="absolute top-5 right-5 w-8 h-8 rounded-full border-none cursor-pointer flex items-center justify-center text-base transition-colors duration-200"
+                  style={{ background: "rgba(16,24,38,0.06)", color: "#5B6572" }}
+                >
+                  ✕
+                </button>
+                <div
+                  className="inline-block text-[11px] font-bold uppercase px-3 py-1.5 rounded-full mb-3.5"
+                  style={{ letterSpacing: "0.06em", color: "var(--accent)", background: "color-mix(in srgb, var(--accent) 8%, white)" }}
+                >
+                  NFQ Advisory · Data &amp; IT Consultant
+                </div>
+                <h3 className="font-display font-bold text-xl leading-snug mb-2.5 pr-10">The hiring dashboard I built for HR</h3>
+                <p className="text-sm leading-relaxed mb-4" style={{ color: "#5B6572" }}>
+                  While working as a Data &amp; IT Consultant at NFQ Advisory, HR came to me with a real problem: hiring data was scattered across spreadsheets, with no reliable way to see who was being hired, for which team, or whether they were on track against targets. I sat down with their internal team, mapped out what leadership actually needed to see, and built this Power BI dashboard from the ground up. It tracks hires by profile type (junior/senior), the business unit each person joined, month-by-month incorporation timelines, and targets vs. actuals by unit and year. It&apos;s one of the projects I&apos;m proudest of from my time in consulting.
+                </p>
+                <p className="text-sm leading-relaxed mb-4" style={{ color: "#5B6572" }}>
+                  What you can click through below is an ad-hoc version I rebuilt from screenshots of the real dashboard, since the original lives inside NFQ&apos;s systems. Some labels are still in Spanish (the team&apos;s working language), but the story comes through regardless. Employee names are blurred throughout for confidentiality.
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {["Power BI", "DAX", "Data Modeling", "Stakeholder reporting"].map((tag) => (
+                    <span key={tag} className="text-[11px] px-2.5 py-1 rounded-full" style={{ background: "rgba(16,24,38,0.06)", color: "#5B6572" }}>{tag}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="px-6 pb-6">
+                <DashboardViewer />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
