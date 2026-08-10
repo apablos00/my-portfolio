@@ -13,9 +13,14 @@ const incorporacionesViews: SubView[] = [
 
 const tabs = [
   { key: "incorporaciones", label: "Incorporaciones" },
-  { key: "objetivo", label: "Objetivo / Incorporados", image: "/projects/hr-dashboard-4.webp" },
-  { key: "exito", label: "% Éxito por UG", image: "/projects/hr-dashboard-5.webp" },
+  { key: "objetivo", label: "Objetivo / Incorporados" },
+  { key: "exito", label: "% Éxito por UG" },
 ] as const;
+
+const tabImages = {
+  objetivo: "/projects/hr-dashboard-4.webp",
+  exito: "/projects/hr-dashboard-5.webp",
+} as const;
 
 export default function DashboardViewer() {
   const [activeTab, setActiveTab] = useState<(typeof tabs)[number]["key"]>("incorporaciones");
@@ -24,7 +29,7 @@ export default function DashboardViewer() {
   const currentImage =
     activeTab === "incorporaciones"
       ? incorporacionesViews.find((v) => v.key === activeSub)!.image
-      : tabs.find((t) => t.key === activeTab)!.image!;
+      : tabImages[activeTab];
 
   return (
     <div className="rounded-2xl overflow-hidden bg-white" style={{ border: "1px solid rgba(16,24,38,0.12)", boxShadow: "0 18px 40px rgba(16,24,38,0.08)" }}>
