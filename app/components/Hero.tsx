@@ -91,7 +91,7 @@ export default function Hero() {
           >
             <p className="text-sm sm:text-[15px] leading-relaxed" style={{ color: "rgba(244,246,248,0.75)" }}>
               <strong style={{ color: "#F4F6F8" }}>Versatile</strong>{" "}
-              is the word people use most about me. One day I&apos;m helping the team fix a merge conflict in GitHub. The next day, I&apos;m working on the Business Model Canvas for a new product.
+              is how I&apos;d describe myself. One day I&apos;m helping the team fix a merge conflict in GitHub. The next day, I&apos;m working on the Business Model Canvas for a new product.
             </p>
           </motion.div>
           <motion.div

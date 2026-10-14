@@ -3,13 +3,22 @@ import { motion } from "framer-motion";
 
 const experiences = [
   {
+    title: "AI Innovation Project Lead Intern",
+    org: "DNV",
+    period: "Aug 2026 – Dec 2026",
+    loc: "Oslo, Norway",
+    flag: "🇳🇴",
+    highlight:
+      "I work on a digital innovation project, building a tool that helps analysts in the AI Assurance space work smarter and more efficiently.",
+  },
+  {
     title: "Entrepreneurship & Innovation Advisor",
     org: "Insj UiO, iHub & StartupLab",
     period: "Feb 2026 – Present",
     loc: "Oslo, Norway",
     flag: "🇳🇴",
     highlight:
-      "I advise founders on turning AI into real business value instead of demos. I've guided multiple teams from idea to go-to-market and opened partnerships that lower adoption costs for early-stage teams.",
+      "I advise founders on how to apply AI in their businesses and support teams as they go from idea to go-to-market. I've also helped set up partnerships that lower adoption costs for early-stage teams.",
   },
   {
     title: "Go-To-Market Lead",
@@ -18,7 +27,7 @@ const experiences = [
     loc: "Oslo, Norway",
     flag: "🇳🇴",
     highlight:
-      "I led the commercial expansion of a Norwegian legaltech startup into Spain, owning outreach, demos, and the first client pipeline end to end. My market feedback shaped product decisions directly.",
+      "I worked on the commercial expansion of a Norwegian legaltech startup into Spain, handling outreach, demos and the first client pipeline. I also shared market feedback with the product team.",
   },
   {
     title: "Data Consultant",
@@ -27,7 +36,7 @@ const experiences = [
     loc: "Madrid, Spain",
     flag: "🇪🇸",
     highlight:
-      "I designed and delivered cloud data pipelines and BI dashboards for banking and insurance clients, leading small-team delivery and client relationships. One dashboard sharply cut a client's manual reporting time.",
+      "I built cloud data pipelines and BI dashboards for banking and insurance clients, working in small teams and directly with clients. One of the dashboards helped a client reduce their manual reporting time.",
     link: { label: "The HR hiring dashboard I built there", href: "#project-hr-dashboard" },
   },
   {
@@ -37,7 +46,7 @@ const experiences = [
     loc: "Madrid, Spain",
     flag: "🇪🇸",
     highlight:
-      "I independently designed and trained a computer-vision model to detect aerospace defects, reaching production-viable accuracy. The thesis was graded 10/10 with Honors, the program's highest distinction.",
+      "I designed and trained a computer-vision model to detect defects in aerospace components. The thesis was graded 10/10 with Honors.",
   },
 ];
 

@@ -3,7 +3,8 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 
 const businessRows = [
-  { title: "Entrepreneurship & Innovation Advisor", org: "Insj UiO, iHub & StartupLab Oslo", period: "Now", highlighted: true },
+  { title: "AI Innovation Project Lead Intern", org: "DNV", period: "Aug – Dec 2026", highlighted: true },
+  { title: "Entrepreneurship & Innovation Advisor", org: "Insj UiO, iHub & StartupLab Oslo", period: "Now" },
   {
     title: "MSc Entrepreneurship & Innovation Management",
     org: "University of Oslo",
@@ -31,8 +32,8 @@ const techRows = [
 const traits = [
   { title: "Growth mindset", desc: "I keep a critical but constructive view of myself, and treat every project as a chance to improve.", col: "own" },
   { title: "Empathy", desc: "I listen actively and stay present in the conversation, to actually understand where the other person is coming from.", col: "team" },
-  { title: "Versatility", desc: "I move easily between technical and business work, from fixing a bug to planning a go-to-market strategy, without boxing myself into one lane.", col: "own" },
-  { title: "Communication", desc: "Speaking up didn't always come naturally to me. I've worked deliberately at communicating clearly, and it's paying off.", col: "team" },
+  { title: "Versatility", desc: "I can work on both technical and business tasks, from fixing a bug to planning a go-to-market strategy.", col: "own" },
+  { title: "Communication", desc: "Speaking up didn't always come naturally to me. I've worked deliberately at communicating clearly.", col: "team" },
 ];
 
 function Row({

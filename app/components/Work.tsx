@@ -120,7 +120,7 @@ export default function Work() {
           <div className="eyebrow mb-3.5">Selected work</div>
           <h2 className="font-display font-bold text-3xl sm:text-[42px] leading-tight mb-3.5">Things I&apos;ve shipped.</h2>
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: "#5B6572" }}>
-            Here I show some of the projects I&apos;m most proud of, split into the two hats I wear. <strong style={{ color: "var(--ink)" }}>Product Builder</strong> work is more recent, business-facing, and connected to the Current Me. <strong style={{ color: "var(--ink)" }}>Software Engineer</strong> work is from the era when I was a purely technical guy.
+            Here I show some of the projects I&apos;m most proud of, split in two. <strong style={{ color: "var(--ink)" }}>Business projects</strong> are more recent: products and ventures where I worked on the problem, the users and the go-to-market. <strong style={{ color: "var(--ink)" }}>Technical projects</strong> are from when I worked purely on the engineering side, mostly coding tools and automations.
           </p>
         </motion.div>
 
@@ -173,7 +173,7 @@ export default function Work() {
                 borderBottom: `2px solid ${isBusiness ? "var(--accent)" : "transparent"}`,
               }}
             >
-              Product Builder
+              Business projects
             </button>
             <button
               onClick={() => setActiveSide("tech")}
@@ -184,7 +184,7 @@ export default function Work() {
                 borderBottom: `2px solid ${!isBusiness ? "var(--accent)" : "transparent"}`,
               }}
             >
-              Software Engineer
+              Technical projects
             </button>
           </div>
           <div className="text-xs mt-3.5" style={{ color: "#9AA3AD" }}>Click a hemisphere to switch sides</div>

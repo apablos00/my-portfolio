@@ -18,9 +18,9 @@ export default function Contact() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="text-[13px] font-bold uppercase mb-3.5" style={{ letterSpacing: "0.1em", color: "var(--accent-light)" }}>Contact</div>
-          <h2 className="font-display font-bold text-4xl sm:text-5xl leading-tight mb-4">Let&apos;s talk.</h2>
+          <h2 className="font-display font-bold text-4xl sm:text-5xl leading-tight mb-4">Get in touch.</h2>
           <p className="text-base sm:text-[17px] leading-relaxed max-w-xl mb-11" style={{ color: "rgba(244,246,248,0.7)" }}>
-            I&apos;m open to AI and business-facing roles across Europe, startup or corporate.
+            I&apos;m open to AI and business-facing roles across Europe, in startups or larger companies. Feel free to reach out, I&apos;d be happy to hear from you.
           </p>
         </motion.div>
 
