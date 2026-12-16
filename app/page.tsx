@@ -8,14 +8,16 @@ import Contact from "./components/Contact";
 
 export default function Home() {
   return (
-    <main className="min-h-screen" style={{ background: "var(--bg)" }}>
+    <>
       <Navigation />
-      <Hero />
-      <Skills />
-      <Experience />
-      <Work />
-      <Background />
-      <Contact />
-    </main>
+      <main>
+        <Hero />
+        <Skills />
+        <Experience />
+        <Work />
+        <Background />
+        <Contact />
+      </main>
+    </>
   );
 }

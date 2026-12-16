@@ -1,123 +1,149 @@
 "use client";
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 
-type SubView = { key: string; label: string; image: string };
-
-const incorporacionesViews: SubView[] = [
+const hireViews = [
   { key: "all", label: "All hires", image: "/projects/hr-dashboard-1.webp" },
   { key: "junior", label: "Junior", image: "/projects/hr-dashboard-2.webp" },
   { key: "senior", label: "Senior", image: "/projects/hr-dashboard-3.webp" },
 ];
 
 const tabs = [
-  { key: "incorporaciones", label: "Incorporaciones" },
-  { key: "objetivo", label: "Objetivo / Incorporados" },
-  { key: "exito", label: "% Éxito por UG" },
-] as const;
+  { key: "incorporaciones", label: "Incorporaciones", image: null },
+  { key: "objetivo", label: "Objetivo / Incorporados", image: "/projects/hr-dashboard-4.webp" },
+  { key: "exito", label: "% Éxito por UG", image: "/projects/hr-dashboard-5.webp" },
+];
 
-const tabImages = {
-  objetivo: "/projects/hr-dashboard-4.webp",
-  exito: "/projects/hr-dashboard-5.webp",
-} as const;
+const HASH = "#project-hr-dashboard";
 
+/** The button that opens the dashboard, and the dialog it opens. */
 export default function DashboardViewer() {
-  const [activeTab, setActiveTab] = useState<(typeof tabs)[number]["key"]>("incorporaciones");
-  const [activeSub, setActiveSub] = useState(incorporacionesViews[0].key);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [tab, setTab] = useState(0);
+  const [view, setView] = useState(0);
 
-  const currentImage =
-    activeTab === "incorporaciones"
-      ? incorporacionesViews.find((v) => v.key === activeSub)!.image
-      : tabImages[activeTab];
+  const open = () => {
+    if (!dialog.current?.open) dialog.current?.showModal();
+  };
+
+  // Links elsewhere on the page open the dashboard through the hash.
+  useEffect(() => {
+    const checkHash = () => {
+      if (window.location.hash === HASH) open();
+    };
+    checkHash();
+    window.addEventListener("hashchange", checkHash);
+    return () => window.removeEventListener("hashchange", checkHash);
+  }, []);
+
+  // Clear the hash on close, so the same link works a second time.
+  const onClose = () => {
+    if (window.location.hash === HASH) {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        window.location.pathname + window.location.search
+      );
+    }
+  };
+
+  const onTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = (tab + step + tabs.length) % tabs.length;
+    setTab(next);
+    e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")[next].focus();
+  };
+
+  const current = tabs[tab];
+  const image = current.image ?? hireViews[view].image;
+  const name = current.image ? current.label : `${current.label}, ${hireViews[view].label}`;
 
   return (
-    <div className="rounded-2xl overflow-hidden bg-white" style={{ border: "1px solid rgba(16,24,38,0.12)", boxShadow: "0 18px 40px rgba(16,24,38,0.08)" }}>
-      {/* Browser-style chrome */}
-      <div className="flex items-center gap-3 px-4 py-2.5" style={{ background: "#eef1f4", borderBottom: "1px solid rgba(16,24,38,0.08)" }}>
-        <div className="flex gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#ec6a5e" }} />
-          <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#f4bf4f" }} />
-          <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#61c454" }} />
-        </div>
-        <div
-          className="flex-1 text-center text-[11px] py-1 rounded-md truncate"
-          style={{ background: "white", color: "#8992a0", border: "1px solid rgba(16,24,38,0.06)" }}
-        >
-          🔒 talent-insights.internal/incorporaciones · demo view
-        </div>
-      </div>
+    <>
+      <button type="button" className="action" onClick={open}>Explore the dashboard</button>
 
-      {/* Tab bar */}
-      <div className="flex flex-wrap gap-2 px-4 pt-4 pb-1" style={{ background: "var(--accent-dark)" }}>
-        {tabs.map((t) => (
-          <button
-            key={t.key}
-            onClick={() => setActiveTab(t.key)}
-            className="text-[12px] font-bold px-4 py-2 rounded-t-lg cursor-pointer transition-colors duration-200 border-none"
-            style={{
-              background: activeTab === t.key ? "white" : "rgba(255,255,255,0.12)",
-              color: activeTab === t.key ? "var(--accent-dark)" : "rgba(255,255,255,0.75)",
-            }}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Sub-tabs for Incorporaciones (junior/senior drill-down) */}
-      <div
-        className="overflow-hidden transition-[max-height,opacity,padding] duration-300"
-        style={{
-          background: "var(--accent-dark)",
-          maxHeight: activeTab === "incorporaciones" ? "60px" : "0px",
-          opacity: activeTab === "incorporaciones" ? 1 : 0,
-          paddingBottom: activeTab === "incorporaciones" ? "12px" : "0px",
+      <dialog
+        ref={dialog}
+        data-tone="white"
+        className="dash"
+        aria-labelledby="dash-title"
+        onClose={onClose}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) e.currentTarget.close();
         }}
       >
-        <div className="flex gap-1.5 px-4">
-          {incorporacionesViews.map((v) => (
+        <div className="mb-6 flex items-start justify-between gap-6">
+          <h3 id="dash-title" className="project-title">The hiring dashboard I built for HR</h3>
+          <button type="button" className="action" onClick={() => dialog.current?.close()}>Close</button>
+        </div>
+
+        <div className="dash-head">
+          <div className="label">
+            <p>NFQ Advisory, Data &amp; IT Consultant</p>
+            <p>Power BI, DAX, Data Modeling, Stakeholder reporting</p>
+          </div>
+          <div className="grid gap-4">
+            <p>
+              While working as a Data &amp; IT Consultant at NFQ Advisory, HR came to me with a real problem: hiring data was scattered across spreadsheets, with no reliable way to see who was being hired, for which team, or whether they were on track against targets. I sat down with their internal team, mapped out what leadership actually needed to see, and built this Power BI dashboard from the ground up. It tracks hires by profile type (junior/senior), the business unit each person joined, month-by-month incorporation timelines, and targets vs. actuals by unit and year. It’s one of the projects I’m proudest of from my time in consulting.
+            </p>
+            <p>
+              What you can click through below is an ad-hoc version I rebuilt from screenshots of the real dashboard, since the original lives inside NFQ’s systems. Some labels are still in Spanish (the team’s working language), but the story comes through regardless. Employee names are blurred throughout for confidentiality.
+            </p>
+          </div>
+        </div>
+
+        <div className="tabs mt-8" role="tablist" aria-label="Dashboard pages" onKeyDown={onTabKey}>
+          {tabs.map((t, i) => (
             <button
-              key={v.key}
-              onClick={() => setActiveSub(v.key)}
-              className="text-[11px] font-semibold px-3 py-1.5 rounded-full cursor-pointer transition-colors duration-200 border-none"
-              style={{
-                background: activeSub === v.key ? "var(--accent-light)" : "rgba(255,255,255,0.1)",
-                color: activeSub === v.key ? "white" : "rgba(255,255,255,0.65)",
-              }}
+              key={t.key}
+              type="button"
+              role="tab"
+              id={`dash-tab-${t.key}`}
+              className="tab"
+              aria-selected={i === tab}
+              aria-controls="dash-panel"
+              tabIndex={i === tab ? 0 : -1}
+              onClick={() => setTab(i)}
             >
-              {v.label}
+              {t.label}
             </button>
           ))}
         </div>
-      </div>
 
-      {/* Animated dashboard canvas */}
-      <div className="relative w-full overflow-hidden" style={{ aspectRatio: "1800 / 1027", background: "#0d1b2f" }}>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentImage}
-            initial={{ opacity: 0, scale: 1.015 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.985 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-0"
-          >
+        <div id="dash-panel" role="tabpanel" aria-labelledby={`dash-tab-${current.key}`}>
+          <div className="shot mt-3 aspect-[1800/1027]">
             <Image
-              src={currentImage}
-              alt="Talent incorporations dashboard"
+              key={image}
+              src={image}
+              alt={`Dashboard page: ${name}`}
               fill
-              className="object-cover object-top"
-              sizes="(max-width: 900px) 100vw, 900px"
-              priority={currentImage === incorporacionesViews[0].image}
+              className="dash-view"
+              sizes="(max-width: 1120px) 92vw, 1040px"
             />
-          </motion.div>
-        </AnimatePresence>
-      </div>
+          </div>
+          {!current.image && (
+            <div className="tabs mt-2" role="group" aria-label="Filter hires">
+              {hireViews.map((v, i) => (
+                <button
+                  key={v.key}
+                  type="button"
+                  className="tab"
+                  aria-pressed={i === view}
+                  onClick={() => setView(i)}
+                >
+                  {v.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
-      <div className="px-5 py-3 text-[11.5px]" style={{ color: "#9AA3AD", background: "#fafbfc", borderTop: "1px solid rgba(16,24,38,0.06)" }}>
-Names blurred for confidentiality. Everything else is exactly as delivered to HR.
-      </div>
-    </div>
+        <p className="label mt-4">
+          Names blurred for confidentiality. Everything else is exactly as delivered to HR.
+        </p>
+      </dialog>
+    </>
   );
 }
