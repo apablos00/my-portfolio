@@ -16,7 +16,7 @@ type Role = {
 
 const roles: Role[] = [
   {
-    title: "AI Innovation Project Lead Intern",
+    title: "Student AI Innovation Project Lead",
     org: "DNV, Oslo",
     period: "Aug – Dec 2026",
     start: [2026, 8],
@@ -24,7 +24,7 @@ const roles: Role[] = [
     result: "I work on a tool for analysts in AI Assurance.",
   },
   {
-    title: "Founder",
+    title: "CEO & Founder",
     org: <><a href="#project-eksamenboost" className="action action--small">EksamenBoost</a>, Oslo</>,
     period: "Mar 2026 – Present",
     start: [2026, 3],
@@ -32,13 +32,14 @@ const roles: Role[] = [
   },
   {
     title: "Entrepreneurship & Innovation Advisor",
-    org: "Insj UiO, iHub & StartupLab, Oslo",
-    period: "Feb 2026 – Present",
+    org: "Insj UiO, Oslo",
+    period: "Feb – Dec 2026",
     start: [2026, 2],
+    end: [2026, 12],
     result: "I help founders use AI in their business.",
   },
   {
-    title: "Go-To-Market Lead",
+    title: "GTM",
     org: "Juridex, Oslo",
     period: "Feb – May 2026",
     start: [2026, 2],
@@ -46,20 +47,20 @@ const roles: Role[] = [
     result: "I ran three demos in Spain and signed one client.",
   },
   {
-    title: "Data Consultant",
-    org: "NFQ Advisory Solutions, Madrid",
+    title: "Data & IT Consultant",
+    org: "Nfq Advisory, Solutions, Outsourcing, Madrid",
     period: "Jan 2024 – Jun 2025",
     start: [2024, 1],
     end: [2025, 6],
     result: <>I built data pipelines and <a href="#project-hr-dashboard" className="action">dashboards</a> for banks and insurers.</>,
   },
   {
-    title: "Computer Vision AI Researcher",
-    org: "ITP Aero (MSc Thesis), Madrid",
+    title: "AI Innovation Trainee: Computer Vision",
+    org: "ITP Aero, Madrid",
     period: "Mar – Jul 2023",
     start: [2023, 3],
     end: [2023, 7],
-    result: "I trained a model to find defects in aerospace parts. The thesis got 10/10 with Honors.",
+    result: "I trained a model to find defects in aerospace parts. It was also my MSc thesis, graded 10/10 with Honors.",
   },
 ];
 
