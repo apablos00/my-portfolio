@@ -1,61 +1,83 @@
-const experiences = [
+import type { ReactNode } from "react";
+
+/* The years the timeline covers. Bars are placed by month inside them. */
+const YEARS = [2023, 2024, 2025, 2026];
+const MONTHS = YEARS.length * 12;
+
+type Role = {
+  title: string;
+  org: ReactNode;
+  period: string;
+  start: [year: number, month: number];
+  /* Leave out while the role is ongoing: the bar then runs to the edge. */
+  end?: [year: number, month: number];
+  result: ReactNode;
+};
+
+const roles: Role[] = [
   {
     title: "AI Innovation Project Lead Intern",
-    org: "DNV",
-    period: "Aug 2026 – Dec 2026",
-    loc: "Oslo, Norway",
-    glance: "Building a tool that helps analysts in AI Assurance work smarter.",
-    highlight:
-      "I work on a digital innovation project, building a tool that helps analysts in the AI Assurance space work smarter and more efficiently.",
+    org: "DNV, Oslo",
+    period: "Aug – Dec 2026",
+    start: [2026, 8],
+    end: [2026, 12],
+    result: "I work on a tool for analysts in AI Assurance.",
   },
   {
     title: "Founder",
-    org: "EksamenBoost",
+    org: <><a href="#project-eksamenboost" className="action action--small">EksamenBoost</a>, Oslo</>,
     period: "Mar 2026 – Present",
-    loc: "Oslo, Norway",
-    glance: "An AI tutor for students. 100+ people used the first version.",
-    highlight:
-      "I started it as exam preparation for University of Oslo students, and 100+ people used that first version. It was a good narrow test, and it showed us the product had to be more ambitious. We’re now launching it as an AI tutor for students anywhere.",
-    link: { label: "See EksamenBoost", href: "#project-eksamenboost" },
+    start: [2026, 3],
+    result: "I’m building an AI tutor. 100+ people used the first version.",
   },
   {
     title: "Entrepreneurship & Innovation Advisor",
-    org: "Insj UiO, iHub & StartupLab",
+    org: "Insj UiO, iHub & StartupLab, Oslo",
     period: "Feb 2026 – Present",
-    loc: "Oslo, Norway",
-    glance: "Advising founders on AI, from idea to go‑to‑market.",
-    highlight:
-      "I advise founders on how to apply AI in their businesses and support teams as they go from idea to go-to-market. I’ve also helped set up partnerships that lower adoption costs for early-stage teams.",
+    start: [2026, 2],
+    result: "I help founders use AI in their business.",
   },
   {
     title: "Go-To-Market Lead",
-    org: "Juridex",
-    period: "Feb 2026 – May 2026",
-    loc: "Oslo, Norway",
-    glance: "Norwegian legaltech into Spain: three demos, one client signed.",
-    highlight:
-      "I worked on the commercial expansion of a Norwegian legaltech startup into Spain, handling the outreach and the demos. I ran three demos and signed one client. I also shared market feedback with the product team.",
+    org: "Juridex, Oslo",
+    period: "Feb – May 2026",
+    start: [2026, 2],
+    end: [2026, 5],
+    result: "I ran three demos in Spain and signed one client.",
   },
   {
     title: "Data Consultant",
-    org: "NFQ Advisory Solutions",
+    org: "NFQ Advisory Solutions, Madrid",
     period: "Jan 2024 – Jun 2025",
-    loc: "Madrid, Spain",
-    glance: "Cloud data pipelines and BI dashboards for banking and insurance.",
-    highlight:
-      "I built cloud data pipelines and BI dashboards for banking and insurance clients, working in small teams and directly with clients. One of the dashboards helped a client reduce their manual reporting time.",
-    link: { label: "The HR hiring dashboard I built there", href: "#project-hr-dashboard" },
+    start: [2024, 1],
+    end: [2025, 6],
+    result: <>I built data pipelines and <a href="#project-hr-dashboard" className="action">dashboards</a> for banks and insurers.</>,
   },
   {
     title: "Computer Vision AI Researcher",
-    org: "ITP Aero (MSc Thesis)",
+    org: "ITP Aero (MSc Thesis), Madrid",
     period: "Mar – Jul 2023",
-    loc: "Madrid, Spain",
-    glance: "A model that detects defects in aerospace components. Graded 10/10.",
-    highlight:
-      "I designed and trained a computer-vision model to detect defects in aerospace components. The thesis was graded 10/10 with Honors.",
+    start: [2023, 3],
+    end: [2023, 7],
+    result: "I trained a model to find defects in aerospace parts. The thesis got 10/10 with Honors.",
   },
 ];
+
+/* Grid line where a month starts. */
+const line = ([year, month]: [number, number]) => (year - YEARS[0]) * 12 + month;
+
+function Span({ start, end, period }: Pick<Role, "start" | "end" | "period">) {
+  const from = line(start);
+  const to = end ? line(end) + 1 : MONTHS + 1;
+  /* The dates hang from the end of the bar that has room for them. */
+  const late = from > MONTHS / 2;
+  return (
+    <div className="role-span" style={{ gridTemplateColumns: `repeat(${MONTHS}, minmax(0, 1fr))` }}>
+      <p className="label" style={{ gridColumn: late ? `1 / ${to}` : `${from} / -1`, textAlign: late ? "right" : "left" }}>{period}</p>
+      <span className="role-bar" style={{ gridColumn: `${from} / ${to}` }} />
+    </div>
+  );
+}
 
 export default function Experience() {
   return (
@@ -64,35 +86,27 @@ export default function Experience() {
         <div className="split-head">
           <h2>What I’ve worked on.</h2>
           <p className="lead">
-            With the experience I’ve gotten so far, I have a good understanding of what tech developments entail in real corporate settings, plus a sense of the factors that must be considered before building real solutions.
+            I have a good understanding of what tech developments entail in real corporate settings, and what to consider before building.
           </p>
         </div>
 
-        <ol className="roles">
-          {experiences.map((e) => (
-            <li key={e.title}>
-              <details className="role">
-                <summary className="role-row">
-                  <p className="label role-when">
-                    <span>{e.period}</span>
-                    <span>{e.loc}</span>
-                  </p>
-                  <div>
-                    <h3>{e.title}</h3>
-                    <p className="label">{e.org}</p>
-                  </div>
-                  <p className="role-glance">{e.glance}</p>
-                </summary>
-                <div className="role-text">
-                  <p>{e.highlight}</p>
-                  {e.link && (
-                    <a href={e.link.href} className="action action--small mt-3 inline-block">{e.link.label}</a>
-                  )}
+        <div className="roles">
+          <div className="role-years label" aria-hidden="true">
+            {YEARS.map((year) => <span key={year}>{year}</span>)}
+          </div>
+          <ol>
+            {roles.map((role) => (
+              <li key={role.title} className="role">
+                <div>
+                  <h3>{role.title}</h3>
+                  <p className="label">{role.org}</p>
                 </div>
-              </details>
-            </li>
-          ))}
-        </ol>
+                <p className="role-result">{role.result}</p>
+                <Span start={role.start} end={role.end} period={role.period} />
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
