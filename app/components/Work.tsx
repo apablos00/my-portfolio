@@ -29,7 +29,6 @@ const featuredProjects = [
     headline: "ActiveAI",
     meta: "Students let AI read and think for them, so they finish faster and learn less. ActiveAI turns that around: you upload a lecture, pick a mentor, and it asks you questions out loud instead of handing you answers. My part was building the MVP, in one weekend in November 2026.",
     links: [
-      { label: "Try the demo", href: "https://active-roan.vercel.app" },
       { label: "View code", href: "https://github.com/apablos00/ActIve" },
     ],
   },
