@@ -9,7 +9,7 @@ export default function Hero() {
             <span>Startup founder.</span> <span>AI product builder.</span>
           </h1>
           <p className="hero-first">
-            Founding EksamenBoost, a master’s in entrepreneurship and innovation management, and 18 months of consulting taught me technology means nothing without the business behind it.
+            Founding EksamenBoost, a master’s in entrepreneurship and innovation management, and working in consulting taught me technology means nothing without the business behind it.
           </p>
           <div className="hero-second">
             <p>I’m now studying at that intersection, and looking for roles that sit there too.</p>
